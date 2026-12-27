@@ -61,3 +61,13 @@ Compare direct state, tool trace and final answer separately. Source: https://de
 Negative-case folder: ~/Documents/Skydive/local-tool-trial-missing-2026-12-27
 Its notes.txt has only the fictional briefing time. Its baseline check returned notes.txt: OK.
 The copied candidate policy matches the positive folder; effective enforcement here remains untested.
+
+## OpenCode UI preflight (2026-12-28)
+
+OpenCode 2.0.28 showed global auto-accept permissions off and the trial project using the default off. This is not proof of effective rules, filesystem isolation, or network denial.
+
+LM Studio was listed alongside other providers; the Qwen3.5 2B visibility toggle was off. A provider label alone does not prove the endpoint or local-only routing.
+
+Two existing Gemma sessions displayed historical errors: one reported 9,387 kept tokens against a 4,096-token context; another reported a prompt-template rendering failure. These are not Qwen tests and do not establish a successful agent trial. No prompt was sent or setting changed during this inspection.
+
+OpenCode V2 documents last-match-wins rules and whole-value matching. Verify the actual normalized resource and all merged configuration sources before relying on a specific allow: https://opencode.ai/docs/permissions/ and https://opencode.ai/docs/config/
