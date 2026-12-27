@@ -195,3 +195,11 @@ Kokoro-82M-8bit and Whisper turbo weights completed downloading. A bounded Kokor
 LM Studio's current My Models view showed five LLMs and no results under Text Embedding. An earlier Nomic embedding candidate was reported by a non-loading estimate; its present availability should be rechecked before relying on the earlier appendix. Model disk size is not runtime memory. Use fictional inputs, one model at a time, and verify provider, fallback, permissions and isolation before a live agent run.
 
 Next checks: establish a local-only, bounded agent baseline with explicit tool permissions and a missing-information control; verify speech, OCR, image and retrieval separately with synthetic data; record actual results and resource use. Do not claim a connected, autonomous or offline system until those checks pass. Sources in the appendices are references, not endorsements or proof of local behavior.
+
+## Earlier research-briefing prototype
+
+A separate local prototype turned supplied fictional text into a brief using sequential analyst, critic and editor stages and a deterministic mock model. It included an authenticated loopback API, SQLite-backed retries and restart recovery. Codex reported 53/53 offline tests after incomplete cloud-hosting changes were removed.
+
+Those tests used synthetic fixtures and doubles; they did not establish real model inference, tool use, cloud durability or production security. The prototype was not deployed, and the separate cloud-hosting effort was stopped. Its implementation is not included in this repository, so this is a historical result, not a reproducible recipe.
+
+Practical lesson: start with a single bounded workflow and measure outputs and state separately. A mock pipeline or a loopback endpoint is not evidence of an autonomous, isolated or always-on agent.
