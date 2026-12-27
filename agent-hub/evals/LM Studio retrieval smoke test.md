@@ -24,4 +24,6 @@ This is a narrow smoke test, not a reliability benchmark. Repeated filler makes 
 
 This does not demonstrate Hermes routing, agent tool execution, network egress denial, sandbox isolation, or safe concurrent-agent capacity. LM Studio’s UI showed retrieval, but network isolation was not independently verified. Use synthetic or appropriately approved material until those boundaries are tested.
 
+After the run, LM Studio displayed “Download Completed” for ggml-org/embeddinggemma-300M-GGUF/embeddinggemma-300M-Q8_0.gguf. The retrieval UI had loaded an embedding model earlier, but the trigger and prior authorization for this download were not established, and its identity was not independently linked to that run. Do not infer a causal link. Do not initiate further downloads without approval.
+
 Vendor background: [Chat with Documents](https://lmstudio.ai/docs/app/basics/rag) describes full-context injection for short documents and retrieval for longer ones; [Offline Operation](https://lmstudio.ai/docs/app/offline) describes local operation. These are vendor descriptions, not verification of this specific setup.
