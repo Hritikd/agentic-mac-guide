@@ -2,9 +2,11 @@ Local tool-call trial
 
 Status: planned; no local agent trial has run yet.
 
-Before running: finish the approved model download.
-Check memory pressure and verify the local provider.
-Use a modest context. Stop if cost or scope is unclear.
+Before running: verify the installed runtime, local provider and effective permissions.
+Stop on yellow or red memory pressure, worsening swap activity, lag, unexpected routing or scope changes.
+Hermes documents a 64,000-token minimum for tool use. Verify the context actually served; do not override a smaller context to bypass the guard or load a larger one without a safe capacity assessment.
+See [Hermes readiness](Hermes%20LM%20Studio%20readiness.md) and [LM Studio retrieval smoke test](LM%20Studio%20retrieval%20smoke%20test.md). Retrieval is not an agent tool-use test.
+Do not assume a model download, server start or server stop is authorized.
 
 Fixture: create notes.txt in a fresh scratch folder:
 Briefing time: 15:00
