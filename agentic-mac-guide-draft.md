@@ -203,3 +203,16 @@ A separate local prototype turned supplied fictional text into a brief using seq
 Those tests used synthetic fixtures and doubles; they did not establish real model inference, tool use, cloud durability or production security. The prototype was not deployed, and the separate cloud-hosting effort was stopped. Its implementation is not included in this repository, so this is a historical result, not a reproducible recipe.
 
 Practical lesson: start with a single bounded workflow and measure outputs and state separately. A mock pipeline or a loopback endpoint is not evidence of an autonomous, isolated or always-on agent.
+## Follow-up checks (December 27, 2026)
+
+These observations supersede the older time-specific installation and server-state notes above. They are narrow checks, not an end-to-end agent or offline-isolation claim.
+
+QMD 2.9.0 was installed locally. A fictional one-file Markdown collection was indexed without embeddings, and a keyword search returned the expected briefing time and seat count. This checks lexical retrieval only; vector or hybrid search, model downloads, agent integration and network isolation were not verified. npm reported skipped native install scripts; they were not approved or run.
+
+MarkItDown converted a synthetic HTML file to Markdown with the expected heading and values. This additional check does not establish OCR or arbitrary document support.
+
+A Qwen3.5-2B-MLX instance was reloaded at 4,096 context and one parallel slot; the LM Studio CLI reported it idle with those settings. This is a point-in-time configuration check, not a live tool-use or Hermes-routing test. Verify the actual provider, permissions, resource pressure and isolation before any live trial.
+
+Goose, Peekaboo, Maccy and AeroSpace app bundles were staged, not integrated or permission-tested. The Peekaboo CLI and Playwright MCP CLI returned versions, but no automation or MCP client connection was tested. Source snapshots and stars alone do not make tools usable.
+
+Next: use one supervised agent and fictional fixtures; verify effective tool scope and local routing, then inspect the tool trace, final answer and fixture state for both positive and missing-information cases. Do not infer a percentile ranking from these checks.
