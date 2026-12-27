@@ -67,8 +67,11 @@ Try the [fictional brief](evals/brief.md) yourself before reading the answer key
 
 ## Local tool-call trial (planned)
 
-See the local trial plan in evals/Local tool-call trial.md.
-It is not a test result; wait for download and safe headroom.
+As of 2026-12-28, the [local tool-call trial](evals/Local%20tool-call%20trial.md) remains planned. These checks have not demonstrated local agent tool use or a swarm. A local Codex workspace alone does not establish local-only inference.
+
+In LM Studio, one fictional [retrieval smoke test](evals/LM%20Studio%20retrieval%20smoke%20test.md) returned the target values and answered an absent-city follow-up. A separate [vision smoke test](evals/LM%20Studio%20vision%20smoke%20test.md) recovered three visible fields but omitted the requested absent-city answer.
+
+These narrow GUI examples do not verify agent routing, tool use, isolation, network denial, or reliability. Check [Hermes readiness](evals/Hermes%20LM%20Studio%20readiness.md) and the trial preflight before proceeding. Stop on yellow or red memory pressure, worsening swap, or lag; do not force a context limit or assume a download is authorized.
 
 ## Hand off longer work
 
