@@ -1,0 +1,18 @@
+1 U - An absent decision record allows several outcomes.
+2 R AB Twelve proposed exceeds eight available by four.
+3 S AB Both deadlines are Wednesday and 15 minus 10 is five.
+4 U - Deadlines do not establish the actual order of events.
+5 R B Tuesday explicitly rules out approval of extra seats.
+6 S A Monday's proposal names Thursday.
+7 R CD Four mentors cover 8 + 4 + 4 = 16, short of 17.
+8 U - Confirmations do not explain the absence of a fifth mentor.
+9 S CD The projection changed from 16 to 17.
+10 R D Tuesday explicitly replaces the earlier projection with 17.
+11 U - Projections do not give actual attendance.
+12 S CD Two mentors plus ceil((17 - 8) / 4) gives five.
+13 S EF Y achieved 90% and met the inclusive latency ceiling exactly.
+14 R EF Forty-five correct is fewer than seventy.
+15 U - Neither note describes overlap between samples.
+16 S EF 45/50 minus 70/100 equals 0.20, or 20 percentage points.
+17 U - Neither note gives costs.
+18 R E Seventy percent is below the 80% minimum.
