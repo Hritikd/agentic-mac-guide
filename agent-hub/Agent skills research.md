@@ -88,3 +88,11 @@ OpenAI: Harness engineering (Feb 11, 2026) - https://openai.com/index/harness-en
 Keep the entry point a short map; verify deeper docs and their links.
 One team's experiment, not a performance guarantee; check costs before using Codex.
 Older surveys are foundations; verify version-specific advice against current docs.
+
+## Hermes: multi-agent boundaries
+
+[Multiple-agent guide](https://hermesagent.com/docs/user-guide/profiles): Give each running agent its own home to avoid state and memory collisions. An agent home and a working directory are not sandboxes; the local backend retains the user's filesystem access.
+
+[Security guide](https://hermesagent.com/docs/user-guide/security): The local terminal backend runs on the host without isolation. The Docker backend relies on a container boundary and skips dangerous-command checks; its resource limits and environment forwarding are configurable. Forwarded credentials can be read by code in the container.
+
+These are upstream descriptions, not proof of this installation's configuration or a passed local trial. Verify the installed version, tool scope, mounts, outbound access, routing and resource headroom before unattended use. Start with one fictional, read-only case; add concurrency only after the checks pass.
