@@ -67,7 +67,7 @@ Try the [fictional brief](evals/brief.md) yourself before reading the answer key
 
 ## Local tool-call trial (bounded smoke checks)
 
-As of 2026-12-28, one synthetic OpenCode read with LM Studio Qwen3.5 2B succeeded and one file-labeled permission probe was denied. See the [local tool-call trial](evals/Local%20tool-call%20trial.md) for steps and limits. This is not proof of isolation, network denial, reliability, or swarm capacity. The missing-value case and Hermes tool use remain unverified.
+As of 2026-12-28, one synthetic OpenCode read with LM Studio Qwen3.5 2B succeeded and one file-labeled permission probe was denied. See the [local tool-call trial](evals/Local%20tool-call%20trial.md) for steps and limits. This is not proof of isolation, network denial, reliability, or swarm capacity. One synthetic missing-value retry returned the time and identified seats as not specified; Hermes tool use remains unverified.
 
 In LM Studio, one fictional [retrieval smoke test](evals/LM%20Studio%20retrieval%20smoke%20test.md) returned the target values and answered an absent-city follow-up. A separate [vision smoke test](evals/LM%20Studio%20vision%20smoke%20test.md) recovered three visible fields but omitted the requested absent-city answer.
 
