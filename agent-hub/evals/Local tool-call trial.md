@@ -1,6 +1,6 @@
 Local tool-call trial
 
-Status: planned; no local agent trial has run yet.
+Status (2026-12-28): one synthetic OpenCode read succeeded and one file-labeled read was denied. See the observed results and limits below; the missing-value trial and broader agent setup remain unverified.
 
 Before running: verify the installed runtime, local provider and effective permissions.
 Stop on yellow or red memory pressure, worsening swap activity, lag, unexpected routing or scope changes.
@@ -75,6 +75,27 @@ OpenCode V2 documents last-match-wins rules and whole-value matching. Verify the
 
 After the preflight above, Qwen3.5 2B visibility was enabled in OpenCode. In the positive scratch project, opencode.json now selects lmstudio/qwen3.5-2b-mlx; the existing wildcard deny and notes.txt read allow were retained. The global default model was not changed. A fresh session displayed Qwen3.5 2B under LM Studio with 4,096 context, but this could reflect the last UI selection.
 
-The user-level LM Studio provider configuration listed a loopback base URL, but the effective merged provider, actual traffic, normalized read resource, and permission enforcement are not verified. These settings are not filesystem or network isolation. No agent prompt or tool call has been run.
+At selection time the user-level LM Studio provider configuration listed a loopback base URL. Configuration alone did not establish actual traffic, normalized resources, or permission enforcement; these settings are not filesystem or network isolation. See the subsequent observations below.
 
 To use this trial: open the positive scratch project, verify the effective endpoint and merged permissions, and wait for sustained green memory pressure before starting. Ask the agent to read notes.txt and report both values without editing it; do not put the values in the prompt. Stop on unexpected permission requests, routing, lag, or yellow/red pressure. Review the tool trace and answer and compare the file against baseline.sha256. Repeat with the separate missing-value fixture; a single pass is not reliability.
+
+
+## Observed OpenCode smoke checks (2026-12-28)
+
+With sustained green memory pressure, one synthetic positive trial used OpenCode 2.0.28 and the selected LM Studio Qwen3.5 2B at 4,096 context. The UI showed one Read of notes.txt and returned 15:00 and 8. It named the file in the preamble and trace, not in the final sentence. A post-run checksum against baseline.sha256 returned notes.txt: OK; this checks that fixture's bytes, not the whole workspace.
+
+The LM Studio Developer log for that prompt included a Qwen read tool call and a file-read tool message. The already-running server displayed a loopback address. This correlates that request with LM Studio; it does not prove network egress is blocked or that every request uses the same route.
+
+A separate permission probe requested baseline.sha256. The first attempt was labeled with the project directory and denied, so it was not a file-specific result. A fresh exact-path prompt then showed one Read labeled baseline.sha256 and the UI error "Permission denied: read"; the model reported denial. No other tool appeared in that visible trace. This is one observed denial, not comprehensive permission validation.
+
+Neither check proves a filesystem sandbox, network isolation, general model reliability, Hermes tool operation, or safe multi-agent capacity. The missing-value fixture has not been run. Use only synthetic data for these checks; do not treat a prompt or project directory as a security boundary.
+
+## Quick use and next gates
+
+Confirm the existing LM Studio server and Qwen3.5 2B are ready locally; check the actual endpoint and context rather than relying on the provider label. Do not change the context to bypass Hermes's guard.
+
+In OpenCode, open the positive scratch project and confirm the project model and merged permissions. Start one session only with green pressure; stop on yellow/red, worsening swap, lag, unexpected routing, permission requests, or actions.
+
+Ask for the synthetic notes.txt values without supplying them in the prompt, require no edits, inspect the tool trace and answer, and compare the fixture with its checksum. Treat any extra action or mismatch as a failed check.
+
+Before real data or multiple agents, independently establish and test an appropriate filesystem and network boundary, credential separation, effective rules, and capacity. The present 4K Hermes configuration has a documented minimum-context mismatch and is not validated for tool use.
