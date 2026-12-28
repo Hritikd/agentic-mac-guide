@@ -1,6 +1,6 @@
 Local tool-call trial
 
-Status (2026-12-28): one synthetic OpenCode read succeeded and one file-labeled read was denied. See the observed results and limits below; the missing-value trial and broader agent setup remain unverified.
+Status (2026-12-28): two synthetic OpenCode reads returned the expected values, including an absent-seat response, and one file-labeled read was denied. See the observations and limits below; the broader agent setup remains unverified.
 
 Before running: verify the installed runtime, local provider and effective permissions.
 Stop on yellow or red memory pressure, worsening swap activity, lag, unexpected routing or scope changes.
@@ -46,7 +46,7 @@ See the BFCL V4 short-answer grading note in Agent skills research.md.
 
 OpenCode can merge global and ancestor configs, including providers and plugins.
 Preflight in the scratch folder: installed OpenCode's debug config found the project policy, and debug agents showed build rules ending in deny-all, read notes.txt allow, then browser deny.
-This is consistent with the documented ordering, not proof of enforcement or network isolation. User-level providers still merge; explicitly select the local endpoint and model. No agent has run.
+This is consistent with the documented ordering, not proof of enforcement or network isolation. User-level providers still merge; explicitly select the local endpoint and model. At that preflight, no agent had run.
 Inspect sources and effective permissions at the actual scratch location.
 A blank folder is not isolation. https://opencode.ai/docs/config/#locations
 
@@ -88,9 +88,9 @@ The LM Studio Developer log for that prompt included a Qwen read tool call and a
 
 A separate permission probe requested baseline.sha256. The first attempt was labeled with the project directory and denied, so it was not a file-specific result. A fresh exact-path prompt then showed one Read labeled baseline.sha256 and the UI error "Permission denied: read"; the model reported denial. No other tool appeared in that visible trace. This is one observed denial, not comprehensive permission validation.
 
-A separate missing-value attempt was interrupted when memory pressure turned yellow. No tool trace or answer was visible; a post-interruption checksum reported notes.txt: OK. The missing-value behavior remains unverified. Retry only after sustained green pressure, with the same bounded checks.
+A missing-value attempt was interrupted when memory pressure turned yellow, with no trace or answer visible. After green pressure returned, a fresh-session retry showed one Read of notes.txt (offset 1, limit 50) and returned 15:00 and "not specified" for seats. It named the file in the preamble and trace, not the final answer. The post-run checksum returned notes.txt: OK. This is one narrow example, not a reliability benchmark.
 
-Neither check proves a filesystem sandbox, network isolation, general model reliability, Hermes tool operation, or safe multi-agent capacity. Use only synthetic data for these checks; do not treat a prompt or project directory as a security boundary.
+None of these checks proves a filesystem sandbox, network isolation, general model reliability, Hermes tool operation, or safe multi-agent capacity. Use only synthetic data for these checks; do not treat a prompt or project directory as a security boundary.
 
 ## Quick use and next gates
 
