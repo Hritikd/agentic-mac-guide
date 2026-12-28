@@ -80,3 +80,15 @@ Include open issues and the next check. Reopen source files
 when needed; a summary is not proof or automatic memory.
 
 Source: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+
+## Local notes workbench (single-agent demo)
+
+On this Mac, ~/Documents/Skydive/Local Agent Workbench contains notes.txt, opencode.json, and a local START HERE.txt. It is separate from the Codex Agent Hub above. Use fictional or non-sensitive material only until isolation and network boundaries are independently verified.
+
+Keep LM Studio running with qwen3.5-2b-mlx loaded and its local server available. In OpenCode, open the Local Agent Workbench project and start a new session with LM Studio Qwen3.5 2B selected.
+
+Edit and save notes.txt yourself. Ask to read that file only, summarize it and list actions, marking missing owners or deadlines as not specified. Do not request edits or other tools.
+
+Review the tool trace and verify the answer against the source. Stop on unexpected tool use, yellow or red memory pressure, worsening swap or lag. Project settings are not an OS sandbox or proof of egress denial.
+
+One fictional workshop example produced the correct time, seat count, agenda deadline and venue question in a single visible read; it inferred a venue action without explicitly marking its owner and deadline unknown. This is a narrow demonstration, not a reliability benchmark. It does not establish private-data safety, autonomous swarm capacity or Hermes readiness. See [local trial details](evals/Local%20tool-call%20trial.md).
