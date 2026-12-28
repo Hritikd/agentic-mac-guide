@@ -16,3 +16,11 @@ Codex reported local retrieval and CLI tests passing 14/14, simulated adapter co
 
 ## Next steps
 Review the focused offline Hermes parser fix and tests before applying or claiming success. Prove local tool execution, then integrate one Hub and run a bounded end-to-end job with citations and recovery checks. Establish workspace isolation, approvals, resource and spending limits before any scheduled pilot. Compare providers on task quality, latency and cost; free tiers are capped.
+## Observability and setup checks
+LangSmith is on the Developer Free plan with a $0/month trace limit and 5,000 free traces. No API key was created and tracing was not configured. Cloud traces can include prompts, outputs and metadata; scope and authorize them before enabling.
+
+Current Hermes documentation describes NVIDIA NeMo Relay for local traces and optional OpenTelemetry export. Installed capability and exporter configuration remain unverified.
+
+hermes doctor automatically started API connectivity checks and was interrupted. It was not an offline-only check and did not establish Relay status.
+
+Codex reproduced the Together model-list parser error with offline fixtures, but stopped before a final report and successful post-change tests. Inspect the filesystem and verify tests before applying or claiming a fix.
