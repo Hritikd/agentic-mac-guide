@@ -88,7 +88,9 @@ The LM Studio Developer log for that prompt included a Qwen read tool call and a
 
 A separate permission probe requested baseline.sha256. The first attempt was labeled with the project directory and denied, so it was not a file-specific result. A fresh exact-path prompt then showed one Read labeled baseline.sha256 and the UI error "Permission denied: read"; the model reported denial. No other tool appeared in that visible trace. This is one observed denial, not comprehensive permission validation.
 
-Neither check proves a filesystem sandbox, network isolation, general model reliability, Hermes tool operation, or safe multi-agent capacity. The missing-value fixture has not been run. Use only synthetic data for these checks; do not treat a prompt or project directory as a security boundary.
+A separate missing-value attempt was interrupted when memory pressure turned yellow. No tool trace or answer was visible; a post-interruption checksum reported notes.txt: OK. The missing-value behavior remains unverified. Retry only after sustained green pressure, with the same bounded checks.
+
+Neither check proves a filesystem sandbox, network isolation, general model reliability, Hermes tool operation, or safe multi-agent capacity. Use only synthetic data for these checks; do not treat a prompt or project directory as a security boundary.
 
 ## Quick use and next gates
 
