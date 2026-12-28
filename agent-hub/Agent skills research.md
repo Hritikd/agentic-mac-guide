@@ -21,8 +21,7 @@ Anthropic: Effective context engineering — https://www.anthropic.com/research/
 Retrieve only relevant context; record decisions and reopen sources.
 
 ## Apply locally
-See evals/Local tool-call trial.md for a planned, fictional, read-only check.
-It is not a result; wait for the download and adequate memory headroom.
+See evals/Local tool-call trial.md for bounded fictional checks, observed outcomes and limitations. Check memory pressure and effective scope before any new run; these checks do not establish sandboxing or egress denial.
 
 Chip Huyen: Agents — https://huyenchip.com/2025/01/07/agents.html
 Distinguish planning errors from tool-output errors and inefficiency.
@@ -96,3 +95,10 @@ Older surveys are foundations; verify version-specific advice against current do
 [Security guide](https://hermesagent.com/docs/user-guide/security): The local terminal backend runs on the host without isolation. The Docker backend relies on a container boundary and skips dangerous-command checks; its resource limits and environment forwarding are configurable. Forwarded credentials can be read by code in the container.
 
 These are upstream descriptions, not proof of this installation's configuration or a passed local trial. Verify the installed version, tool scope, mounts, outbound access, routing and resource headroom before unattended use. Start with one fictional, read-only case; add concurrency only after the checks pass.
+## Video references (reviewed 2026-12-28)
+
+Metics Media, “Build Your First AI Agent in 20 Minutes (No Coding)” — https://www.youtube.com/watch?v=rCkYVxOX-dI&t=723s
+The example uses a Hostinger VPS, Nous Portal/DeepSeek Flash and Telegram, including a scheduled flight-price watch. It is hosted and paid, not a local-only isolation demonstration. No subscription, remote deployment, schedule or messaging was configured here.
+
+Greg Isenberg, “I'm Obsessed With Local AI. Here's Why” — https://www.youtube.com/watch?v=UtFo1ZNC2ns
+The reviewed summary suggests starting with one repeated workflow, one folder, one model and one output, testing it ten times, and keeping human approval for important outcomes. It includes paid promotion and a hybrid-cloud option. Treat this as a workflow idea, not proof of isolation or reliability; check current vendor documentation and the actual installation.
