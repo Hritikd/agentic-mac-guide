@@ -65,9 +65,9 @@ Do not send anything or change my inbox.
 
 Try the [fictional brief](evals/brief.md) yourself before reading the answer key. From the project folder, run `python3 -B evals/score.py --practice`. This local exercise launches no agents and saves no answers. The [evaluation guide](evals/README.md) explains how to compare solo and team reviews.
 
-## Local tool-call trial (planned)
+## Local tool-call trial (bounded smoke checks)
 
-As of 2026-12-28, the [local tool-call trial](evals/Local%20tool-call%20trial.md) remains planned. These checks have not demonstrated local agent tool use or a swarm. A local Codex workspace alone does not establish local-only inference.
+As of 2026-12-28, one synthetic OpenCode read with LM Studio Qwen3.5 2B succeeded and one file-labeled permission probe was denied. See the [local tool-call trial](evals/Local%20tool-call%20trial.md) for steps and limits. This is not proof of isolation, network denial, reliability, or swarm capacity. The missing-value case and Hermes tool use remain unverified.
 
 In LM Studio, one fictional [retrieval smoke test](evals/LM%20Studio%20retrieval%20smoke%20test.md) returned the target values and answered an absent-city follow-up. A separate [vision smoke test](evals/LM%20Studio%20vision%20smoke%20test.md) recovered three visible fields but omitted the requested absent-city answer.
 
