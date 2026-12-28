@@ -92,3 +92,10 @@ Edit and save notes.txt yourself. Ask to read that file only, summarize it and l
 Review the tool trace and verify the answer against the source. Stop on unexpected tool use, yellow or red memory pressure, worsening swap or lag. Project settings are not an OS sandbox or proof of egress denial.
 
 One fictional workshop example produced the correct time, seat count, agenda deadline and venue question in a single visible read; it inferred a venue action without explicitly marking its owner and deadline unknown. This is a narrow demonstration, not a reliability benchmark. It does not establish private-data safety, autonomous swarm capacity or Hermes readiness. See [local trial details](evals/Local%20tool-call%20trial.md).
+
+
+## Hermes cloud smoke check (2026-12-28)
+
+A separate cloud-manual agent was selected with GPT-4o-mini and an existing shared OpenAI API entry. One synthetic prompt, “Reply OK. Do not use tools.”, returned “OK.” Hermes reported one API call with about 8.7k input tokens and 4 output tokens; the actual charge was not shown. No new key was created or added.
+
+This is only a basic response check, not a tool-use, privacy, isolation, egress or swarm-readiness test. Cloud requests send context to the provider and can consume credits or incur charges. Review enabled tools, provider access and costs before use; keep private data and unattended actions out until boundaries are verified. No recurring job was configured.
