@@ -71,3 +71,10 @@ LM Studio was listed alongside other providers; the Qwen3.5 2B visibility toggle
 Two existing Gemma sessions displayed historical errors: one reported 9,387 kept tokens against a 4,096-token context; another reported a prompt-template rendering failure. These are not Qwen tests and do not establish a successful agent trial. No prompt was sent or setting changed during this inspection.
 
 OpenCode V2 documents last-match-wins rules and whole-value matching. Verify the actual normalized resource and all merged configuration sources before relying on a specific allow: https://opencode.ai/docs/permissions/ and https://opencode.ai/docs/config/
+## Project-scoped selection (2026-12-28)
+
+After the preflight above, Qwen3.5 2B visibility was enabled in OpenCode. In the positive scratch project, opencode.json now selects lmstudio/qwen3.5-2b-mlx; the existing wildcard deny and notes.txt read allow were retained. The global default model was not changed. A fresh session displayed Qwen3.5 2B under LM Studio with 4,096 context, but this could reflect the last UI selection.
+
+The user-level LM Studio provider configuration listed a loopback base URL, but the effective merged provider, actual traffic, normalized read resource, and permission enforcement are not verified. These settings are not filesystem or network isolation. No agent prompt or tool call has been run.
+
+To use this trial: open the positive scratch project, verify the effective endpoint and merged permissions, and wait for sustained green memory pressure before starting. Ask the agent to read notes.txt and report both values without editing it; do not put the values in the prompt. Stop on unexpected permission requests, routing, lag, or yellow/red pressure. Review the tool trace and answer and compare the file against baseline.sha256. Repeat with the separate missing-value fixture; a single pass is not reliability.
