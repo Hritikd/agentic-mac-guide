@@ -24,3 +24,6 @@ Current Hermes documentation describes NVIDIA NeMo Relay for local traces and op
 hermes doctor automatically started API connectivity checks and was interrupted. It was not an offline-only check and did not establish Relay status.
 
 Codex reproduced the Together model-list parser error with offline fixtures, but stopped before a final report and successful post-change tests. Inspect the filesystem and verify tests before applying or claiming a fix.
+## Sandbox runtime smoke checks
+
+Anthropic Sandbox Runtime 0.0.84 was installed from the official npm package. With a temporary fictional fixture policy, allowed file reads and writes succeeded, a denied read and an outside write were blocked, and a curl request to a domain outside the empty allowlist received a proxy 403. These bounded checks are not proof of complete isolation. No Hermes integration or production sandbox policy has been verified or enabled.
